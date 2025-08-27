@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebRTC Demo: Video + Chat</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; }
+    video { width: 48%; max-width: 480px; background: #000; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .controls { margin: 10px 0; display: flex; gap: 8px; align-items: center; }
+    #log { white-space: pre-wrap; font-size: 13px; background:#f6f6f6; padding:10px; border-radius:8px; }
+    #chat { width: 100%; max-width: 600px; display:flex; gap:6px; margin-top:10px; }
+    #chat textarea { width:100%; height:80px; }
+  </style>
+</head>
+<body>
+  <h1>WebRTC 실습: 영상통화 + 데이터채널 채팅</h1>
+
+  <div class="controls">
+    <label>Room: <input id="room" value="test-room"></label>
+    <button id="btnJoin">Join</button>
+    <button id="btnCall" disabled>Call (Offer)</button>
+    <button id="btnHangup" disabled>Hang up</button>
+  </div>
+
+  <div class="row">
+    <div>
+      <h3>Local</h3>
+      <video id="localVideo" autoplay playsinline muted></video>
+    </div>
+    <div>
+      <h3>Remote</h3>
+      <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+  </div>
+
+  <div id="chat">
+    <textarea id="chatIn" placeholder="메시지 입력..."></textarea>
+    <button id="chatSend" disabled>Send</button>
+  </div>
+
+  <h3>Log</h3>
+  <div id="log"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
